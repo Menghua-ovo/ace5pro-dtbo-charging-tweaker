@@ -1,5 +1,15 @@
 # Menghua-ovo Ace 5 Pro DTBO Charging Tweaker
 
+> ## ⚠️ 本模块已停止更新
+>
+> 全部功能已整合进我的另一个仓库 「**[ace5pro-dtbo-tweaker](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker)**」
+>
+> 👉 https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker
+>
+> 请前往新仓库获取最新版本与后续更新。
+
+---
+
 一加 Ace 5 Pro (PKR110) 的 DTBO 修改工具：解锁 PPS 55W / UFCS 7A / SuperVOOC 提速，免禁用 AVB，支持从 OTA 系统包提取 dtbo。
 
 在手机上直接生成并刷入改好的 DTBO，全程本地处理，不联网，不上传任何数据。

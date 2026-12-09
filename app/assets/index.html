@@ -130,7 +130,32 @@ button.fold{display:flex;align-items:center;justify-content:space-between;gap:10
   flex:0 0 auto;transform-origin:50% 50%}
 .fold.on .fold-arrow{transform:rotate(90deg)}
 .fold.on{border-bottom:0}
-#customBox.hide,#svcBox.hide{display:none}
+
+.helpbody{padding:2px 0 14px;font-size:12.5px;line-height:1.75;color:var(--text-sec)}
+.helpbody p{margin:0 0 10px}
+.helpbody p:last-child{margin-bottom:0}
+.helpbody b{color:var(--text);font-weight:600}
+.helpbody code{background:var(--surface-2);border-radius:4px;padding:1px 5px;
+  font-size:11.5px;font-family:ui-monospace,Menlo,monospace;color:var(--primary-text)}
+.helpbody .hi{background:var(--surface-2);border-radius:var(--r-inner);padding:10px 12px}
+ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:27px;margin-bottom:12px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:17px;height:17px;
+  border-radius:50%;background:var(--primary-tint);color:var(--primary-text);
+  font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.welcome{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.42);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.welcome.hide{display:none}
+.wcard{background:#fff;border-radius:18px;width:100%;max-width:430px;max-height:82vh;
+  display:flex;flex-direction:column;padding:20px}
+.wtitle{font-size:16px;font-weight:700;margin-bottom:12px}
+.wbody{overflow-y:auto;font-size:12.5px;line-height:1.75;color:var(--text-sec);flex:1}
+.wbody p{margin:0 0 10px}
+.wbody b{color:var(--text)}
+.wbody code{background:var(--surface-2);border-radius:4px;padding:1px 5px;font-size:11.5px}
+.wcard .btn{margin-top:14px}
+
+#customBox.hide,#svcBox.hide,.helpbody.hide{display:none}
 
 .kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;
   font-size:12.5px;border-bottom:1px solid var(--divider)}
@@ -356,10 +381,50 @@ button.fold{display:flex;align-items:center;justify-content:space-between;gap:10
   <div class="log" id="log"></div>
 </div>
 
-<div class="note" id="avbNote">
-  <div><b>免禁 AVB</b>　每次生成都会把 vbmeta 重新摆到 <b>align_up(total,4096)</b> 并同步 AVB 尾部。
-  只要 <code>AVB0</code> magic 完好，bootloader 就能解析，<b>不需要禁用 AVB 模块</b>。<br>
-  实测：hash 不匹配也能正常开机（详见 AVB.md）。</div>
+<div class="card" id="helpCard">
+  <button type="button" class="fold" id="foldGuide" onclick="toggleHelp('guide')">
+    <div class="fold-txt"><b>使用教程</b><small>从安装到刷入的完整流程</small></div>
+    <span class="fold-arrow">&#8250;</span>
+  </button>
+  <div class="hide helpbody" id="helpGuide">
+      <ol class="steps">
+        <li><b>准备工作</b><br>需要 root（SukiSU / KernelSU / Magisk 任一）。首次操作建议先确认 fastboot 可用，能刷回原厂 dtbo。</li>
+        <li><b>选择基座镜像</b><br>最常用是「本机提取」，直接读当前 dtbo 分区。也可以选本地 dtbo.img，或从 OTA 系统包里提取。</li>
+        <li><b>配置改动</b><br>选充电策略（保守 / 默认 / 激进 / 自定义）和目标 DTB（建议双改）。想精调电流就展开「详细充电策略调整」。</li>
+        <li><b>生成 → 刷入</b><br>点「生成镜像」，看日志确认改动条数；无误后点「刷入」，程序会自动备份到 <code>Download/dtbo_backups/</code>。</li>
+        <li><b>重启生效</b><br>点右上角的 <b>⏻</b> 重启按钮。不重启改动不会生效。</li>
+      </ol>
+      <p class="hi"><b>出问题怎么办</b><br>能进系统：用「备份与恢复」一键还原。<br>进不去系统：<code>fastboot flash dtbo_a 备份文件</code>。</p>
+  </div>
+
+  <button type="button" class="fold" id="foldAvb" onclick="toggleHelp('avb')">
+    <div class="fold-txt"><b>AVB 原理</b><small>为什么不需要禁用 AVB</small></div>
+    <span class="fold-arrow">&#8250;</span>
+  </button>
+  <div class="hide helpbody" id="helpAvb">
+      <p><b>分区结构</b><br><code>[header][entry table][FDT blobs][gap][vbmeta][AVB footer]</code></p>
+      <p><b>为什么会卡启动</b><br>原厂 vbmeta 固定在 <code>0x22F000</code>。改动后数据变长会把这个位置覆盖掉，magic 从 <code>AVB0</code> 变成 FDT 数据，bootloader 解析不到 vbmeta 就卡住。</p>
+      <p><b>本工具做的事</b><br>
+      ① 把 vbmeta 搬到 <code>align_up(total, 4096)</code><br>
+      ② 同步 footer 的 <code>original_image_size</code> 和 <code>vbmeta_offset</code><br>
+      ③ 旧位置只在 <code>&gt;= total</code> 时才清零</p>
+      <p><b>hash 不匹配要紧吗</b><br>不要紧。AVB 的 hash 由原厂 RSA-4096 私钥签名，改不了。但 bootloader 卡的是 <b>vbmeta 结构能不能解析</b>，不是 hash 对不对。实测 hash 不匹配照样 <code>verifiedbootstate=green</code> 正常开机。</p>
+      <p class="hi">所以不需要安装任何「禁用 AVB」模块。前提是 bootloader 只校验 vbmeta 结构；如果某机型真的比对 dtbo hash，那就只能走禁用模块那条路。</p>
+  </div>
+</div>
+
+<div id="welcome" class="welcome hide">
+  <div class="wcard">
+    <div class="wtitle">开始之前</div>
+    <div class="wbody">
+      <p>刷写 DTBO 有风险，<b>请先确认有 fastboot 环境可回退</b>。</p>
+      <p>程序会改写 dtbo 分区。刷入前自动备份到 <code>Download/dtbo_backups/</code>，出问题可用「备份与恢复」还原。</p>
+      <p>需要 root 权限（仅用于读写 dtbo 分区）。没有 root 也能用：载入镜像 → 生成 → 保存。</p>
+      <p>改充电策略可能加速电池老化，请自行评估。</p>
+      <p>完整流程和 AVB 原理在页面底部的「使用教程」「AVB 原理」里，随时可展开。</p>
+    </div>
+    <button class="btn primary" id="waccept">我已了解，开始使用</button>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -406,6 +471,27 @@ var state = {
 };
 
 function $(id){ return document.getElementById(id); }
+
+function toggleHelp(which){
+  var body = $(which === "guide" ? "helpGuide" : "helpAvb");
+  var fold = $(which === "guide" ? "foldGuide" : "foldAvb");
+  var willOpen = body.classList.contains("hide");
+  body.classList.toggle("hide", !willOpen);
+  fold.classList.toggle("on", willOpen);
+}
+(function(){
+  var w = $("welcome");
+  if (!w) return;
+  var seen = false;
+  try { seen = localStorage.getItem("a5p_welcome") === "1"; } catch(e) { seen = true; }
+  if (!seen) w.classList.remove("hide");
+  var btn = $("waccept");
+  if (btn) btn.addEventListener("click", function(){
+    try { localStorage.setItem("a5p_welcome", "1"); } catch(e) {}
+    w.classList.add("hide");
+  });
+})();
+
 function toast(m){
   var t=$("toast"); t.textContent=m; t.classList.add("show");
   clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove("show");},2200);
@@ -708,7 +794,9 @@ $("btnBuild").addEventListener("click",function(){
   log("AVB 有效="+o.avbValid);
   if(o.savedTo) log("已自动保存：" + o.savedTo);
   renderStat();
-  toast("生成完成");
+  log("");
+  log("★ 生成完成。刷入后请点击右上角的 ⏻ 重启按钮重启手机，改动才会生效。");
+  toast("生成完成，刷入后点右上角 ⏻ 重启");
 });
 
 $("btnFlash").addEventListener("click",function(){
