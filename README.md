@@ -8,6 +8,17 @@
 >
 > 请前往新仓库获取最新版本与后续更新。
 
+> ### ⚠️ 已知问题（本版未修复）
+>
+> 本版把四条充电节点的路径写死成 DTBO fragment 编号（`pps@79` / `ufcs@75` / `cpa@75` / `svc@74`）。
+>
+> 实测 **ColorOS 15** 的编号整体偏移 +6（`@85` / `@81` / `@81` / `@80`），
+> 因此在本版上，**ColorOS 15 的充电改动会被静默跳过** —— 界面仍显示生成成功，但实际没改到。
+>
+> ColorOS 16 / 17 不受影响；刷新率相关功能本版没有，AVB 与 OTA 提取也正常。
+>
+> 该问题已在 [ace5pro-dtbo-tweaker v1.0.1](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker/releases/tag/v1.0.1) 修复（按节点名自动定位），建议改用新仓库版本。
+
 ---
 
 一加 Ace 5 Pro (PKR110) 的 DTBO 修改工具：解锁 PPS 55W / UFCS 7A / SuperVOOC 提速，免禁用 AVB，支持从 OTA 系统包提取 dtbo。
