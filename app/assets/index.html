@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Menghua-ovo Ace 5 Pro DTBO Charging Tweaker</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f7f7f7; --surface:#ffffff; --surface-2:#f2f3f5; --surface-3:#e8eaee;
+  --text:#191919; --text-sec:rgba(0,0,0,.56); --text-muted:rgba(0,0,0,.36);
+  --divider:rgba(0,0,0,.06); --primary:#3482ff; --primary-text:#2a6be0;
+  --primary-tint:rgba(52,130,255,.11); --green:#1a9d55; --amber:#e07d00;
+  --red:#e02424; --red-tint:rgba(224,36,36,.10);
+  --r-card:12px; --r-inner:8px;
+  --top:max(env(safe-area-inset-top,0px),12px);
+  --bottom:max(env(safe-area-inset-bottom,0px),12px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,"Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{padding:0 16px calc(var(--bottom) + 96px);max-width:100%;overflow-x:hidden}
+
+header{position:sticky;top:0;z-index:40;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  background:var(--bg);padding:calc(var(--top) + 8px) 0 11px;margin:0 0 12px}
+header::after{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.07),transparent);opacity:0;transition:opacity .18s}
+header.stuck::after{opacity:1}
+.title-wrap h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+.title-wrap p{margin:3px 0 0;font-size:11.5px;color:var(--text-muted);letter-spacing:.3px}
+.head-right{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.pill{flex:0 0 auto;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:var(--surface-2);color:var(--text-sec);white-space:nowrap}
+.pill.ok{background:rgba(26,157,85,.12);color:var(--green)}
+.pill.bad{background:var(--red-tint);color:var(--red)}
+.icon-btn{flex:0 0 auto;width:34px;height:34px;padding:0;border:0;border-radius:10px;
+  background:var(--surface-2);color:var(--text-sec);display:grid;place-items:center;
+  cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.icon-btn svg{width:19px;height:19px;display:block}
+.icon-btn.power:active{transform:scale(.92);background:var(--surface-3,var(--surface-2))}
+.icon-btn:active{transform:scale(.94);background:var(--primary-tint);color:var(--primary-text)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:disabled{opacity:.4}
+
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 16px calc(10px + var(--bottom));
+  background:rgba(255,255,255,.97);border-top:1px solid rgba(0,0,0,.07);
+  box-shadow:0 -4px 20px rgba(0,0,0,.05);
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:9px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bottom-bar .btn{padding:13px 6px;font-size:14px;white-space:nowrap}
+
+.card{background:var(--surface);border-radius:var(--r-card);padding:14px 15px;margin-bottom:11px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.card-title{font-size:13px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:6px}
+.card-title .no{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
+  background:var(--primary-tint);color:var(--primary-text);font-size:10.5px;font-weight:700}
+.card-sub{font-size:11.5px;color:var(--text-muted);text-align:right}
+
+.btn{appearance:none;border:0;border-radius:var(--r-inner);font-size:14px;font-weight:600;
+  padding:12px 14px;cursor:pointer;width:100%;font-family:inherit;
+  background:var(--surface-3);color:var(--text);transition:opacity .15s,transform .12s}
+.btn:active{transform:scale(.985);opacity:.85}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,.12);color:var(--text-sec)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.srcbig{appearance:none;border:1.5px solid rgba(0,0,0,.08);background:var(--surface-2);
+  border-radius:10px;padding:14px 10px;cursor:pointer;font-family:inherit;text-align:left;
+  transition:border-color .15s,background .15s}
+.srcbig .t{display:block;font-size:13.5px;font-weight:700;color:var(--text)}
+.srcbig .s{display:block;font-size:10.5px;color:var(--text-muted);margin-top:3px;line-height:1.45}
+.srcbig.on{border-color:var(--primary);background:var(--primary-tint)}
+.srcbig.on .t{color:var(--primary-text)}
+.subpanel{margin-top:9px;display:grid;gap:9px}
+.subpanel[hidden]{display:none}
+
+.opt{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--divider)}
+.opt:last-child{border-bottom:0}
+.opt .txt{flex:1;min-width:0}
+.opt .txt b{display:block;font-size:13.5px;font-weight:600}
+.opt .txt small{display:block;font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.5}
+.chk{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(0,0,0,.14);
+  background:var(--surface-2);display:grid;place-items:center;position:relative}
+.chk.on{background:var(--primary);border-color:var(--primary)}
+.chk.on::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
+  transform:rotate(45deg) translate(-1px,-1px)}
+
+.seg{display:grid;gap:0;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg.s4{grid-template-columns:repeat(4,1fr)}
+.seg button{appearance:none;border:0;background:transparent;font-family:inherit;
+  font-size:12.5px;font-weight:600;color:var(--text-sec);padding:9px 4px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+.pdesc{font-size:11.5px;color:var(--text-sec);line-height:1.6;
+  background:var(--surface-2);border-radius:var(--r-inner);padding:9px 11px;margin-top:9px}
+.pdesc b{color:var(--text);font-weight:600}
+.pdesc .pw{color:var(--primary-text);font-weight:700}
+
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--divider)}
+.fld:last-child{border-bottom:0}
+.fld .fl{flex:1;min-width:0}
+.fld .fl b{display:block;font-size:12.5px;font-weight:600}
+.fld .fl small{display:block;font-size:10.5px;color:var(--text-muted);margin-top:1px;line-height:1.45}
+.fld input{flex:0 0 92px;width:92px;text-align:right;background:var(--surface-2);
+  border:1px solid rgba(0,0,0,.08);border-radius:7px;padding:8px 9px;font-size:13px;
+  font-family:ui-monospace,Menlo,monospace;color:var(--text);outline:none;-webkit-appearance:none}
+.fld input:focus{border-color:var(--primary);background:#fff}
+.unit{font-size:11px;color:var(--text-muted);margin-left:4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.tchip{font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:999px;
+  background:var(--surface-2);color:var(--text-sec);cursor:pointer;border:1px solid transparent}
+.tchip:active{background:var(--primary-tint);color:var(--primary-text);border-color:var(--primary)}
+.dim.off{opacity:.42;pointer-events:none}
+button.fold{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;padding:11px 0;margin-top:9px;min-height:44px;
+  border:0;border-top:1px solid var(--divider);background:none;
+  text-align:left;font-family:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.fold-txt b{display:block;font-size:12.5px;font-weight:600;color:var(--text)}
+.fold-txt small{display:block;font-size:11px;color:var(--text-sec);margin-top:2px}
+.fold-arrow{color:var(--text-sec);font-size:16px;line-height:1;transition:transform .18s;
+  flex:0 0 auto;transform-origin:50% 50%}
+.fold.on .fold-arrow{transform:rotate(90deg)}
+.fold.on{border-bottom:0}
+#customBox.hide,#svcBox.hide{display:none}
+
+.kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;
+  font-size:12.5px;border-bottom:1px solid var(--divider)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--text-muted)}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums}
+.kv b.ok{color:var(--green)}
+.kv b.warn{color:var(--amber)}
+.kv b.bad{color:var(--red)}
+
+.bakitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--divider)}
+.bakitem:last-child{border-bottom:0}
+.bakitem .info{flex:1;min-width:0}
+.bakitem .info b{display:block;font-size:12px;font-weight:600;
+  font-family:ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bakitem .info small{display:block;font-size:11px;color:var(--text-muted);margin-top:2px}
+.bakitem button{flex:0 0 auto;appearance:none;border:0;border-radius:var(--r-inner);
+  background:var(--primary-tint);color:var(--primary-text);font-size:12px;font-weight:600;
+  padding:8px 14px;font-family:inherit;cursor:pointer}
+
+.log{margin-top:4px;background:var(--surface-2);border-radius:var(--r-inner);
+  padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--text-sec);
+  font-family:ui-monospace,Menlo,monospace;min-height:52px;max-height:170px;overflow-y:auto;
+  white-space:pre-wrap;word-break:break-all}
+
+.note{display:flex;gap:9px;background:var(--surface-2);border-radius:var(--r-inner);
+  padding:10px 12px;font-size:11.5px;color:var(--text-sec);line-height:1.55}
+.note b{color:var(--amber);font-weight:600}
+.note.ok b{color:var(--green)}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--bottom) + 100px);transform:translate(-50%,20px);
+  background:rgba(255,255,255,.98);color:var(--text);font-size:13px;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:86%;
+  text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.16);border:1px solid rgba(0,0,0,.06)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.12);
+  border-top-color:var(--primary);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-wrap">
+    <h1>MH Ace5Pro Charging</h1>
+    <p>DTBO Charging Policy Mod · PKR110</p>
+  </div>
+  <div class="head-right">
+    <div class="pill" id="envPill">检测中</div>
+    <button class="icon-btn power" id="btnReboot" title="重启手机" aria-label="重启手机">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.6v9.2"/>
+        <path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="card" id="rootWarn" style="display:none;border:1px solid rgba(224,125,0,.35)">
+  <div class="card-head">
+    <div class="card-title" style="color:var(--amber)">需要 root 授权</div>
+  </div>
+  <div class="note" style="background:rgba(224,125,0,.09)">
+    <div>本机的 SukiSU / KernelSU 对<b>未授权应用隐藏了 su</b>，读不到分区也刷不进。<br><br>
+    打开 <b>SukiSU 管理器 → 超级用户</b>，找到「MH Ace5Pro Charging」打开授权，再回来点下面按钮。<br><br>
+    <b>不想授权也能用</b>：点「本地文件」载入 DTBO → 生成 → 保存，完全不碰 root。</div>
+  </div>
+  <button class="btn" id="btnRecheck" style="margin-top:10px">重新检测 root</button>
+</div>
+
+<!-- ① 基座镜像 -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title"><span class="no">1</span>基座镜像</div>
+    <div class="card-sub" id="srcTag">尚未载入</div>
+  </div>
+  <div class="srcgrid">
+    <button class="srcbig" data-src="local">
+      <span class="t">本机提取</span>
+      <span class="s">直接从 dtbo 分区读</span>
+    </button>
+    <button class="srcbig" data-src="file">
+      <span class="t">本地文件</span>
+      <span class="s">选镜像或系统包</span>
+    </button>
+  </div>
+  <div class="subpanel" id="subLocal" hidden>
+    <div class="row">
+      <button class="btn" id="btnSlotA">A 槽</button>
+      <button class="btn" id="btnSlotB">B 槽</button>
+    </div>
+  </div>
+  <div class="subpanel" id="subFile" hidden>
+    <button class="btn" id="btnPick">选择 dtbo 镜像</button>
+    <button class="btn ghost" id="btnOta">从系统包提取 dtbo</button>
+  </div>
+  <div id="imgInfo" style="margin-top:10px"></div>
+</div>
+
+<!-- ② 目标 DTB -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title"><span class="no">2</span>目标 DTB</div>
+    <div class="card-sub">建议双改</div>
+  </div>
+  <div class="seg s3" id="segDtb">
+    <button data-dtb="both" class="on">双改</button>
+    <button data-dtb="d0">只改 DTB0</button>
+    <button data-dtb="d1">只改 DTB1</button>
+  </div>
+  <div class="note" style="margin-top:10px">
+    <div>本机主用 <b>DTB1</b>。只改一份时另一份保持原样，便于对照排查。</div>
+  </div>
+</div>
+
+<!-- ③ 充电策略 -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title"><span class="no">3</span>充电策略</div>
+    <div class="chk on" id="chargeChk"></div>
+  </div>
+  <div id="chargeBody">
+    <div class="seg s4" id="segPreset" style="margin-bottom:4px">
+      <button data-p="conservative">保守</button>
+      <button data-p="standard">默认</button>
+      <button data-p="aggressive" class="on">激进</button>
+      <button data-p="custom">自定义</button>
+    </div>
+    <div class="pdesc" id="presetDesc"></div>
+
+    <button type="button" class="fold" id="customFold" onclick="toggleCustomFold()">
+      <div class="fold-txt">
+        <b>详细充电策略调整</b>
+        <small>PPS 分段电流、恒压点、温控门槛、SVC</small>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+
+    <div class="hide" id="customBox" style="margin-top:2px">
+      <div class="fld">
+        <div class="fl"><b>PPS 0–75% 电流</b><small>1000–5000mA，11V×5A=55W 为端口上限</small></div>
+        <input id="ppsA" type="number" inputmode="numeric" value="4500"><span class="unit">mA</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>PPS 75–85% 电流</b><small>进入高 SOC 后的第二段</small></div>
+        <input id="ppsB" type="number" inputmode="numeric" value="3500"><span class="unit">mA</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>PPS 85–90% 电流</b><small>收尾前的小电流段</small></div>
+        <input id="ppsC" type="number" inputmode="numeric" value="3000"><span class="unit">mA</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>PPS 90%+ 电流</b><small>最后的涓流段</small></div>
+        <input id="ppsD" type="number" inputmode="numeric" value="2000"><span class="unit">mA</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>恒压转折点</b><small>4200–4520mV，越高越接近满压、末段越慢</small></div>
+        <input id="knee" type="number" inputmode="numeric" value="4470"><span class="unit">mV</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>终止电压</b><small>4400–4550mV，阶梯最后一级的目标电压</small></div>
+        <input id="term" type="number" inputmode="numeric" value="4500"><span class="unit">mV</span>
+      </div>
+      <div class="fld">
+        <div class="fl"><b>温控门槛偏移</b><small>−4 ~ +4℃，只挪降流门槛不改电流；+ 更晚降速但更热</small></div>
+        <input id="tempOffset" type="number" inputmode="numeric" value="0"><span class="unit">℃</span>
+      </div>
+      <div class="opt" style="border-bottom:0;padding-top:12px">
+        <div class="txt"><b>同时自定义 SVC</b><small>SuperVOOC 私有协议，0–50% 那段原厂是 9.1A</small></div>
+        <div class="chk" id="svcChk"></div>
+      </div>
+      <div class="dim off" id="svcBox">
+        <div class="fld">
+          <div class="fl"><b>SVC 50–75% 起手</b><small>0.5–9.1A；超过 6.5A 会明显发热</small></div>
+          <input id="svcA" type="number" inputmode="numeric" value="50"><span class="unit">×0.1A</span>
+        </div>
+        <div class="fld">
+          <div class="fl"><b>SVC 75–85% 起手</b><small>这一段原厂约 3.5A</small></div>
+          <input id="svcB" type="number" inputmode="numeric" value="38"><span class="unit">×0.1A</span>
+        </div>
+        <div class="fld">
+          <div class="fl"><b>SVC 85–90% 起手</b><small>收尾段，建议不要太高</small></div>
+          <input id="svcC" type="number" inputmode="numeric" value="25"><span class="unit">×0.1A</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="card-head" style="margin-bottom:8px">
+        <div class="card-title" style="font-size:12.5px">协议优先顺序</div>
+        <div class="card-sub">点按调整先后</div>
+      </div>
+      <div class="chips" id="protoChips"></div>
+      <div class="note" style="margin-top:9px">
+        <div>握手时按这个顺序尝试。默认 <b>SVC → PD → PPS → UFCS</b>，改动后握手表也会同步重排。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ⑤ 备份与恢复 -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title"><span class="no">5</span>备份与恢复</div>
+    <div class="card-sub" id="bakHint">刷入前自动备份</div>
+  </div>
+  <button class="btn ghost" id="btnListBak">读取备份列表</button>
+  <div id="bakList" style="margin-top:9px"></div>
+</div>
+
+<div class="card">
+  <div class="card-head"><div class="card-title">当前配置</div></div>
+  <div id="statList"><div class="kv"><span>等待载入镜像</span><b>—</b></div></div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title"><span class="no">6</span>运行日志</div>
+    <div class="card-sub" id="genState">未生成</div>
+  </div>
+  <div class="log" id="log"></div>
+</div>
+
+<div class="note" id="avbNote">
+  <div><b>免禁 AVB</b>　每次生成都会把 vbmeta 重新摆到 <b>align_up(total,4096)</b> 并同步 AVB 尾部。
+  只要 <code>AVB0</code> magic 完好，bootloader 就能解析，<b>不需要禁用 AVB 模块</b>。<br>
+  实测：hash 不匹配也能正常开机（详见 AVB.md）。</div>
+</div>
+
+<div id="toast"></div>
+
+<div class="bottom-bar">
+  <button class="btn primary" id="btnBuild">生成镜像</button>
+  <button class="btn" id="btnFlash" disabled>刷入 A</button>
+  <button class="btn ghost" id="btnSave" disabled>保存</button>
+</div>
+
+<script src="variant.js"></script>
+<script>
+"use strict";
+window.onerror = function(m, s, l, c, e){
+  try { console.log("UNCAUGHT: " + m + " @line " + l); } catch(x){}
+  return false;
+};
+var PROTO_NAME = {1:"PD", 2:"PPS", 3:"UFCS", 4:"SVC"};
+var PRESET = {
+  conservative: {
+    label:"保守",
+    pdesc:'<span class="pw">约 40W → 38.5W → 33W → 22W</span><br>PPS 0–75% 按 40W 走、75–85% 33W、85% 后 22W；升档更早收敛，发热最小，适合夏天或边充边玩。'
+  },
+  standard: {
+    label:"默认",
+    pdesc:'<span class="pw">约 49.5W → 33W → 27W</span><br>只动 PPS：0–75% 49.5W，75–85% 33W，85% 后 27W；SVC 完全保持原厂不动。'
+  },
+  aggressive: {
+    label:"激进",
+    pdesc:'<span class="pw">约 55W → 33W → 27W</span><br>PPS 0–75% 满 55W 不降速，75–85% 33W，85% 后 27W；SVC 温和提速。实测跑得最漂亮的一档。'
+  },
+  custom: {
+    label:"自定义",
+    pdesc:'<span class="pw">数值自定 · 超限自动夹</span><br>自己填各段电流与电压，温控门槛可小幅挪动。填完记得核对下面的摘要。'
+  }
+};
+
+var state = {
+  hasImage:false, srcName:"", info:null,
+  curSlot:"", targetSlot:"", dtb:"both",
+  charge:true, preset:"aggressive", svcOn:false, customOpen:false,
+  protocolOrder:[4,1,2,3],
+  generated:false, busy:false
+};
+
+function $(id){ return document.getElementById(id); }
+function toast(m){
+  var t=$("toast"); t.textContent=m; t.classList.add("show");
+  clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove("show");},2200);
+}
+function log(m){
+  var el=$("log");
+  el.textContent += "["+new Date().toTimeString().slice(0,8)+"] "+m+"\n";
+  el.scrollTop = el.scrollHeight;
+}
+function fmtSize(n){
+  if(n==null||n<0) return "—";
+  if(n<1024) return n+" B";
+  if(n<1048576) return (n/1024).toFixed(1)+" KB";
+  return (n/1048576).toFixed(2)+" MB";
+}
+function kv(k,v,cls){ return '<div class="kv"><span>'+k+'</span><b class="'+(cls||'')+'">'+v+'</b></div>'; }
+
+function setEnv(json){
+  var e=JSON.parse(json);
+  var pill=$("envPill");
+  if(!e.root){ pill.textContent="未授权"; pill.className="pill bad"; }
+  else if(!e.partition){ pill.textContent="无分区"; pill.className="pill bad"; }
+  else { pill.textContent="就绪"; pill.className="pill ok"; }
+  $("rootWarn").style.display = e.root ? "none" : "block";
+  if(e.slot){
+    if(!state.curSlot) state.curSlot=e.slot;
+    if(!state.targetSlot) state.targetSlot=e.slot;
+  }
+  refreshSlotLabels();
+  return e;
+}
+function refreshSlotLabels(){
+  $("btnSlotA").textContent = "A 槽" + (state.curSlot==="_a"?" ✓":"");
+  $("btnSlotB").textContent = "B 槽" + (state.curSlot==="_b"?" ✓":"");
+  var s=(state.targetSlot||"_a").replace("_","").toUpperCase();
+  $("btnFlash").textContent = "刷入 "+s;
+  renderStat();
+}
+$("btnRecheck").addEventListener("click",function(){
+  busy(true,"检测中…");
+  var e=setEnv(AB.recheck());
+  busy(false);
+  if(e.root){ log("已获得 root，分区："+e.partition+"  槽位 "+(e.slot||"-")); toast("root 已就绪"); }
+  else { log("仍未获得 root，请在 SukiSU 管理器里授权本应用"); toast("仍未获得 root 授权"); }
+});
+
+function renderInfo(info){
+  state.info=info;
+  if(!info){ $("imgInfo").innerHTML=""; renderStat(); return; }
+  var h="";
+  h+=kv("镜像大小",fmtSize(info.size),"");
+  h+=kv("DTBO 数据",fmtSize(info.total),"");
+  h+=kv("子镜像数",info.entries,"");
+  h+=kv("PPS 上限",info.ppsMax>0?info.ppsMax+" mA":"—",info.ppsMax>=5000?"ok":"warn");
+  h+=kv("UFCS 上限",info.ufcsOver>0?info.ufcsOver+" mA":"—",info.ufcsOver>=7000?"ok":"warn");
+  h+=kv("vbmeta",info.avbValid?"完好":"被覆盖（"+info.avbMagic+"）",info.avbValid?"ok":"bad");
+  $("imgInfo").innerHTML=h;
+  renderStat();
+}
+function renderStat(){
+  var h="";
+  h+=kv("来源",state.srcName||"—","");
+  h+=kv("目标 DTB",state.dtb==="both"?"双改":(state.dtb==="d0"?"仅 DTB0":"仅 DTB1"),"");
+  h+=kv("充电",state.charge?(PRESET[state.preset]?PRESET[state.preset].label:state.preset):"不修改",state.charge?"ok":"");
+  h+=kv("刷入目标",(state.targetSlot||"—").replace("_","").toUpperCase()+" 槽","");
+  h+=kv("生成状态",state.generated?"已生成":"未生成",state.generated?"ok":"warn");
+  $("statList").innerHTML=h;
+}
+function busy(on,label){
+  state.busy=on;
+  ["btnSlotA","btnSlotB","btnPick","btnOta","btnBuild","btnFlash","btnSave","btnReboot","btnListBak","btnRecheck"]
+  .forEach(function(id){
+    var el=$(id); if(!el) return;
+    if(id==="btnFlash"||id==="btnSave") el.disabled = on || !state.generated;
+    else el.disabled=on;
+  });
+  if(on&&label) $("genState").innerHTML='<span class="spin"></span>'+label;
+}
+function resetGenerated(){
+  state.generated=false;
+  $("btnFlash").disabled=true;
+  $("btnSave").disabled=true;
+  $("genState").textContent="未生成";
+  renderStat();
+}
+function doAnalyze(){
+  busy(true,"解析中…");
+  var o=JSON.parse(AB.analyze());
+  busy(false);
+  if(!o.ok){ toast(o.msg); log("解析失败："+o.msg); renderInfo(null); resetGenerated(); return; }
+  log("解析完成：total="+o.total+"  子镜像="+o.entries+"  vbmeta="+(o.avbValid?"完好":"被覆盖"));
+  renderInfo(o);
+  resetGenerated();
+}
+
+document.querySelectorAll('.srcbig').forEach(function(b){
+  b.addEventListener("click",function(){
+    var which=b.getAttribute("data-src");
+    document.querySelectorAll('.srcbig').forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    $("subLocal").hidden = (which!=="local");
+    $("subFile").hidden  = (which!=="file");
+  });
+});
+function doExtract(slot){
+  if(state.busy) return;
+  busy(true,"提取中…");
+  log("正在提取 dtbo"+slot+"…");
+  var o=JSON.parse(AB.extract(slot));
+  busy(false);
+  if(!o.ok){ toast(o.msg); log("失败："+o.msg); return; }
+  state.hasImage=true;
+  state.curSlot=o.slot;
+  state.srcName="本机 "+o.slot.replace("_","").toUpperCase()+" 槽";
+  $("srcTag").textContent=state.srcName;
+  log("提取成功 "+fmtSize(o.size)+"  ← "+o.partition);
+  doAnalyze();
+}
+$("btnSlotA").addEventListener("click",function(){ doExtract("_a"); });
+$("btnSlotB").addEventListener("click",function(){ doExtract("_b"); });
+$("btnPick").addEventListener("click",function(){ if(!state.busy) AB.pickFile(); });
+$("btnOta").addEventListener("click",function(){
+  if(state.busy) return;
+  log("请选择 payload.bin 或完整 OTA 包（.zip）");
+  toast("选 payload.bin 或 OTA 整包");
+  AB.pickPayload();
+});
+
+window.__cb = function(fn,data){
+  var o=(typeof data==="string")?JSON.parse(data):data;
+  if(fn==="pickResult"){
+    if(!o.ok){ toast(o.msg); return; }
+    state.hasImage=true;
+    state.srcName="本地文件";
+    $("srcTag").textContent="本地文件";
+    log("已载入本地镜像 "+fmtSize(o.size));
+    doAnalyze();
+  } else if(fn==="payloadResult"){
+    if(o.log) log("提取：" + o.log);
+    if(!o.ok){ toast(o.msg); log("提取失败：" + o.msg); return; }
+    state.hasImage=true;
+    state.srcName="系统包提取";
+    $("srcTag").textContent=state.srcName;
+    log("已从系统包提取 dtbo " + fmtSize(o.size));
+    toast("提取成功");
+    doAnalyze();
+  } else if(fn==="saveResult"){
+    if(!o.ok){ toast(o.msg); log("保存失败："+o.msg); return; }
+    log("镜像已保存到你选择的位置"); toast("保存完成");
+  }
+};
+
+document.querySelectorAll('#segDtb button').forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll('#segDtb button').forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    var v=b.getAttribute("data-dtb");
+    state.dtb=(v==="d0")?"d0":(v==="d1"?"d1":"both");
+    resetGenerated();
+  });
+});
+
+function syncPreset(){
+  document.querySelectorAll('#segPreset button').forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-p")===state.preset);
+  });
+  $("presetDesc").innerHTML=(PRESET[state.preset]||PRESET.aggressive).pdesc;
+  // 选「自定义」时自动展开详细策略
+  if (state.preset === "custom") state.customOpen = true;
+  $("customBox").classList.toggle("hide", !state.customOpen);
+  $("customFold").classList.toggle("on", !!state.customOpen);
+  $("chargeBody").classList.toggle("off", !state.charge);
+  $("chargeChk").classList.toggle("on", state.charge);
+  renderStat(); resetGenerated();
+}
+$("chargeChk").addEventListener("click",function(){ state.charge=!state.charge; syncPreset(); });
+function toggleCustomFold(){
+  state.customOpen = !state.customOpen;
+  syncPreset();
+}
+
+// 改了详细参数就自动切到「自定义」，否则参数不生效会让人困惑
+['ppsA','ppsB','ppsC','ppsD','knee','term','tempOffset','svcA','svcB','svcC']
+  .forEach(function(id){
+    var el=$(id);
+    if(!el) return;
+    el.addEventListener("change",function(){
+      if(state.preset!=="custom"){
+        state.preset="custom";
+        state.customOpen=true;
+        syncPreset();
+      }
+    });
+  });
+document.querySelectorAll('#segPreset button').forEach(function(b){
+  b.addEventListener("click",function(){ state.preset=b.getAttribute("data-p"); syncPreset(); });
+});
+$("svcChk").addEventListener("click",function(){
+  state.svcOn=!state.svcOn;
+  $("svcChk").classList.toggle("on",state.svcOn);
+  $("svcBox").classList.toggle("off",!state.svcOn);
+  resetGenerated();
+});
+["ppsA","ppsB","ppsC","ppsD","knee","term","tempOffset","svcA","svcB","svcC"].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener("input", resetGenerated);
+});
+
+function renderProto(){
+  var box=$("protoChips");
+  box.innerHTML=state.protocolOrder.map(function(id,i){
+    return '<div class="tchip" data-proto="'+i+'">'+i+'. '+(PROTO_NAME[id]||id)+'</div>';
+  }).join("");
+  box.querySelectorAll('.tchip').forEach(function(el){
+    el.addEventListener("click",function(){
+      var i=parseInt(el.getAttribute("data-proto"),10);
+      if(i<=0) return;
+      var t=state.protocolOrder[i];
+      state.protocolOrder[i]=state.protocolOrder[i-1];
+      state.protocolOrder[i-1]=t;
+      renderProto(); resetGenerated();
+    });
+  });
+}
+
+
+function renderBackups(list){
+  var box=$("bakList");
+  if(!list.length){
+    box.innerHTML='<div class="kv"><span>还没有备份</span><b>—</b></div>';
+    $("bakHint").textContent="暂无备份"; return;
+  }
+  $("bakHint").textContent="共 "+list.length+" 份";
+  box.innerHTML=list.map(function(it){
+    var ts=(it.name.match(/_(\d+)\.img$/)||[])[1];
+    var when=ts?new Date(parseInt(ts,10)).toLocaleString():it.name;
+    return '<div class="bakitem"><div class="info"><b>'+it.name+'</b><small>'+when+
+      ' · '+fmtSize(it.size)+'</small></div><button data-bak="'+it.name+'">恢复</button></div>';
+  }).join("");
+  box.querySelectorAll('button[data-bak]').forEach(function(b){
+    b.addEventListener("click",function(){
+      var name=b.getAttribute("data-bak");
+      if(!confirm("将把这个备份写回 dtbo 分区，覆盖当前内容。\n\n"+name+"\n\n确定恢复？")) return;
+      busy(true,"恢复中…");
+      log("正在恢复备份："+name);
+      var o=JSON.parse(AB.restore(name));
+      busy(false);
+      if(!o.ok){ toast(o.msg); log("恢复失败："+o.msg); return; }
+      log("恢复完成 "+fmtSize(o.size)+"，请重启生效");
+      toast("恢复成功，请重启");
+    });
+  });
+}
+$("btnListBak").addEventListener("click",function(){
+  if(state.busy) return;
+  busy(true,"读取中…");
+  var o=JSON.parse(AB.listBackups());
+  busy(false);
+  if(!o.ok){ toast(o.msg); log("读取备份失败："+o.msg); return; }
+  renderBackups(o.items||[]);
+});
+
+$("btnBuild").addEventListener("click",function(){
+  if(state.busy) return;
+  if(!state.hasImage){ toast("请先提取或选择镜像"); return; }
+  if(!state.charge){ toast("请先开启充电策略"); return; }
+
+  var opts={
+    charge: state.charge?"on":"none",
+    preset: state.preset,
+    pps5A: true, ufcs7A: true,
+    ppsA: parseInt($("ppsA").value,10)||4500,
+    ppsB: parseInt($("ppsB").value,10)||3500,
+    ppsC: parseInt($("ppsC").value,10)||3000,
+    ppsD: parseInt($("ppsD").value,10)||2000,
+    knee: parseInt($("knee").value,10)||4470,
+    term: parseInt($("term").value,10)||4500,
+    tempOffset: parseInt($("tempOffset").value,10)||0,
+    svcOn: state.svcOn,
+    svcA: parseInt($("svcA").value,10)||50,
+    svcB: parseInt($("svcB").value,10)||38,
+    svcC: parseInt($("svcC").value,10)||25,
+    dtb0: state.dtb!=="d1",
+    dtb1: state.dtb!=="d0",
+    protocolOrder: state.protocolOrder.join(",")
+  };
+
+  busy(true,"生成中…");
+  log("开始生成：策略="+(PRESET[state.preset]||{}).label+
+      "  DTB="+(state.dtb==="both"?"双改":state.dtb.toUpperCase())+"  DTB模式");
+  var o=JSON.parse(AB.build(JSON.stringify(opts)));
+  busy(false);
+  if(!o.ok){ toast(o.msg); log("生成失败："+o.msg); return; }
+  state.generated=true;
+  $("btnFlash").disabled=false;
+  $("btnSave").disabled=false;
+  $("genState").textContent="已生成";
+  log("改动 "+o.changed+" 处"+(o.rebuilt?"（重建 FDT）":"（就地补丁，大小不变）"));
+  log("DTBO total="+o.total+"  镜像 "+fmtSize(o.size));
+  if(o.avbFixed) log("vbmeta 已重摆位到 0x"+o.avbNewOff.toString(16).toUpperCase());
+  log("AVB 有效="+o.avbValid);
+  if(o.savedTo) log("已自动保存：" + o.savedTo);
+  renderStat();
+  toast("生成完成");
+});
+
+$("btnFlash").addEventListener("click",function(){
+  if(state.busy||!state.generated) return;
+  var s=(state.targetSlot||"_a").replace("_","").toUpperCase();
+  if(!confirm("将把生成好的 DTBO 写入 "+s+" 槽（dtbo_"+s.toLowerCase()+"）。\n\n"+
+               "刷入前会自动备份当前分区。\n刷完需要重启生效，确定继续？")) return;
+  busy(true,"刷入中…");
+  log("正在刷入 dtbo"+state.targetSlot+"…");
+  var o=JSON.parse(AB.flash(state.targetSlot));
+  busy(false);
+  if(!o.ok){ toast(o.msg); log("刷入失败："+o.msg); return; }
+  log("刷入完成："+o.msg);
+  log("备份已存于："+o.backup);
+  log("");
+  log("★ 请点击右上角的 ⏻ 重启按钮重启手机，DTBO 才会生效。");
+  toast("刷入成功，请点右上角 ⏻ 重启");
+});
+$("btnSave").addEventListener("click",function(){
+  if(state.busy||!state.generated) return;
+  AB.saveAs();
+});
+$("btnReboot").addEventListener("click",function(){
+  if(state.busy) return;
+  if(!confirm("确定重启手机？")) return;
+  log("正在重启…"); AB.reboot();
+});
+
+(function init(){
+  var hdr=document.querySelector('header');
+  if(hdr){
+    window.addEventListener('scroll',function(){
+      hdr.classList.toggle('stuck',(window.scrollY||document.documentElement.scrollTop)>4);
+    },{passive:true});
+  }
+  renderInfo(null); renderStat(); syncPreset(); renderProto(); refreshSlotLabels();
+  try{
+    var e=AB.env(); setEnv(e);
+    var env=JSON.parse(e);
+    if(!env.root) log("警告：未获得 root，提取与刷入不可用（本地文件仍可用）");
+    else if(!env.partition) log("警告：未找到 dtbo 分区");
+    else log("环境就绪，分区："+env.partition+"  槽位 "+(env.slot||"-"));
+  }catch(err){
+    $("envPill").textContent="异常"; $("envPill").className="pill bad";
+    log("初始化失败："+err);
+  }
+})();
+</script>
+</body>
+</html>
