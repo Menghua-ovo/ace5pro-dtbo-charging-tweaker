@@ -2,10 +2,10 @@
 
 <h1>Ace 5 Pro DTBO Charging Tweaker</h1>
 
-<p><b>Menghua-ovo · 一加 Ace 5 Pro 早期仅充电 DTBO 修改工具（v1.0.0 · 已停止更新）</b></p>
+<p><b>Menghua-ovo · 一加 Ace 5 Pro 早期仅充电 DTBO 修改工具（v1.0.0 · 已归档 / 停止更新）</b></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Status-Archived%20%E5%B7%B2%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Archived" />
+  <img src="https://img.shields.io/badge/Status-Archived%20%C2%B7%20%E5%B7%B2%E5%BD%92%E6%A1%A3%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Archived" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
   <a href="https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker">
     <img src="https://img.shields.io/badge/%E5%B7%B2%E7%94%B1%E6%96%B0%E4%BB%93%E5%8F%96%E4%BB%A3-ace5pro--dtbo--tweaker%20v1.1.0-2ea44f?style=flat-square&logo=github&logoColor=white" alt="ace5pro-dtbo-tweaker v1.1.0" />
@@ -20,7 +20,7 @@
 ---
 
 > [!WARNING]
-> **本模块已停止更新并归档**
+> **⚠️ 本仓库已归档（停止更新）**
 >
 > 全部功能已整合升级至新仓库 [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker)（最新 `v1.1.0`，新增 30–200 Hz 刷新率超频、防砖校验加固与 ColorOS 15–17 自动定位修复）。
 >
@@ -43,10 +43,10 @@
 | :--- | :--- | :--- |
 | [**`ace5pro-menghua-tool`**](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **综合主入口** · `V3.2.0`（APK `V2.5.0`） | 一站式主力模块：Rust 静态主控 + `cvchg.ko`（`ko_abi=10`）+ 五页分级 WebUI 与壁纸中心；闭环控充、亮屏 8A、免 DTBO 55W PPS、停充/夜间慢充/前台联动/协议互斥、高刷恢复、触控/音量、**单开关内置 `lz4kds`** 与冲突体检 |
 | [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工具** · `v1.1.0` | **本工具继承仓（推荐升级）**：硬件级修改 DTBO，解锁满血 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与 30–200 Hz 刷新率超频；解锁态免禁 AVB。**与主仓深度协同**；**刷后严禁回锁 BL** |
-| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.0.0` | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块；面向**只需轻量独立 ZRAM 压缩**的用户。与主仓内置单开关 `lz4kds` **自动互斥让渡（`rc=7` 不双加载）** |
-| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko) | **公开研究归档** · `v0.4` | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用主仓 Hook G）；**严禁与主仓 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
-| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更） | 早期独立触控采样率模块，功能已并入 `ace5pro-menghua-tool` |
-| [**`ace5pro-dtbo-charging-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker)（本仓） | **历史归档**（停更） | 早期仅充电 DTBO 修改工具，已由 `ace5pro-dtbo-tweaker` 取代 |
+| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0` | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15/16/17 双变体 CRC 自动选包）；面向**只需轻量独立 ZRAM 压缩**的用户。与主仓内置单开关 `lz4kds` **自动互斥让渡（`rc=7` 不双加载）** |
+| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko) | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用主仓 Hook G）；**严禁与主仓 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
+| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，功能已并入 `ace5pro-menghua-tool` |
+| [**`ace5pro-dtbo-charging-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker)（本仓） | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由 `ace5pro-dtbo-tweaker` 取代 |
 
 ---
 
@@ -140,11 +140,11 @@ powershell -File build.ps1
 
 - **开发与维护**：GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / 酷安 [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594)
 - **开源交流群**：QQ 群 [**Project MHT**](https://qm.qq.com/q/8QIkbbEARG)（群号 `1139289736`）
-- **后续支持**：本仓已归档只读，相关使用与反馈请前往 [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) 提交 Issue。
+- **后续支持**：本仓已归档（停止更新），相关使用与反馈请前往 [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) 提交 Issue。
 
 ## 免责声明
 
 - 刷写 DTBO 有风险，可能导致无法开机，且**刷入修改版 DTBO 后严禁回锁 Bootloader**。操作前请务必确认有 fastboot 环境可回退。
-- 本工具仅供个人学习与研究使用，请勿用于商业用途。
+- 本项目完全免费并基于 [GNU GPL-2.0](./LICENSE) 协议按「原样（AS-IS）」开源，不附带任何明示或暗示担保；请勿在任何第三方渠道付费购买谨防受骗，任何修改、分发或刷机使用所产生的风险与责任均由使用者自行承担。
 - 修改充电策略可能加速电池老化，请自行评估风险。
 - Payload Dumper 相关实现为参考其公开思路的独立实现，如原作者认为存在授权问题，请联系删除。
