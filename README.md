@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Status-Archived%20%C2%B7%20%E5%B7%B2%E5%BD%92%E6%A1%A3%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Archived" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
   <a href="https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker">
-    <img src="https://img.shields.io/badge/%E5%B7%B2%E7%94%B1%E6%96%B0%E4%BB%93%E5%8F%96%E4%BB%A3-ace5pro--dtbo--tweaker%20v1.1.0-2ea44f?style=flat-square&logo=github&logoColor=white" alt="ace5pro-dtbo-tweaker v1.1.0" />
+    <img src="https://img.shields.io/badge/%E5%B7%B2%E7%94%B1%E6%96%B0%E4%BB%93%E6%8E%A5%E6%9B%BF-%E8%90%A4%E5%BE%8B%20DTBO%20v2.0.0-0ea8a6?style=flat-square&logo=github&logoColor=white" alt="萤律 DTBO v2.0.0" />
   </a>
   <a href="https://qm.qq.com/q/8QIkbbEARG">
     <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
@@ -20,33 +20,31 @@
 ---
 
 > [!WARNING]
-> **⚠️ 本仓库已归档（停止更新）**
+> **⚠️ 本仓库已归档（停止更新）｜已由新版 [萤律 DTBO（`ace5pro-dtbo-tweaker`）](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) 全面接替**
 >
-> 全部功能已整合升级至新仓库 [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker)（最新 `v1.1.0`，新增 30–200 Hz 刷新率超频、防砖校验加固与 ColorOS 15–17 自动定位修复）。
->
-> 请前往新仓库获取最新版本；若只想**免改分区体验 5A PPS**，也可直接使用主力模块 [**`ace5pro-menghua-tool`**](https://github.com/Menghua-ovo/ace5pro-menghua-tool)（`V3.2.0` 起默认开启免 DTBO 55W PPS）。**刷入修改版 DTBO 后严禁回锁 Bootloader**。
+> 需要修改一加 Ace 5 Pro（`PKR110`）DTBO 解锁 5A PPS、公版 UFCS 7A 或双模式刷新率超频（标准 `≤144Hz` 免守护 / 超限 `218Hz`）请前往 [**萤律 DTBO（`v2.0.0`）**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker)；若只需**免改分区**使用 55W PPS 与闭环控充，请直接使用主力模块 [**梦华萤律（`Menghua-ovo/menghua-tempo`）**](https://github.com/Menghua-ovo/menghua-tempo)（`V3.5.0`）。**刷入修改版 DTBO 后严禁回锁 Bootloader**。
 
 > [!CAUTION]
 > **已知问题（本归档版未修复）**
 >
 > 本版把四条充电节点的路径写死成 DTBO fragment 编号（`pps@79` / `ufcs@75` / `cpa@75` / `svc@74`）。实测 **ColorOS 15** 的编号整体偏移 `+6`（`@85` / `@81` / `@81` / `@80`），因此在本版上 **ColorOS 15 的充电改动会被静默跳过**——界面仍显示生成成功，但实际没改到（ColorOS 16 / 17 不受影响；本版无刷新率超频功能）。
 >
-> 该问题已在 [`ace5pro-dtbo-tweaker` v1.0.1+](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker/releases/latest) 通过按节点名自动定位彻底修复，请务必改用新仓库版本。
+> 该问题已在 [**萤律 DTBO** `ace5pro-dtbo-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker/releases/latest) 通过按节点名自动定位彻底修复，请务必改用新仓库版本。
 
 ---
 
-## 关联项目（一加 Ace 5 Pro 生态导航）
+## 关联项目（梦华萤律 & Ace 5 Pro 生态导航）
 
-一加 Ace 5 Pro（`PKR110`）系列 6 个开源仓库生态分工一览（选谁不踩坑）：
+欧加系与一加 Ace 5 Pro（`PKR110`）系列 6 个开源仓库生态分工一览（选谁不踩坑）：
 
 | 仓库 | 定位与版本 | 说明 / 协作与互斥规则 |
 | :--- | :--- | :--- |
-| [**`ace5pro-menghua-tool`**](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **综合主入口** · `V3.2.0`（APK `V2.5.0`） | 一站式主力模块：Rust 静态主控 + `cvchg.ko`（`ko_abi=10`）+ 五页分级 WebUI 与壁纸中心；闭环控充、亮屏 8A、免 DTBO 55W PPS、停充/夜间慢充/前台联动/协议互斥、高刷恢复、触控/音量、**单开关内置 `lz4kds`** 与冲突体检 |
-| [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工具** · `v1.1.0` | **本工具继承仓（推荐升级）**：硬件级修改 DTBO，解锁满血 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与 30–200 Hz 刷新率超频；解锁态免禁 AVB。**与主仓深度协同**；**刷后严禁回锁 BL** |
-| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0` | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15/16/17 双变体 CRC 自动选包）；面向**只需轻量独立 ZRAM 压缩**的用户。与主仓内置单开关 `lz4kds` **自动互斥让渡（`rc=7` 不双加载）** |
-| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko) | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用主仓 Hook G）；**严禁与主仓 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
-| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，功能已并入 `ace5pro-menghua-tool` |
-| [**`ace5pro-dtbo-charging-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker)（本仓） | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由 `ace5pro-dtbo-tweaker` 取代 |
+| [**`menghua-tempo`（梦华萤律）**](https://github.com/Menghua-ovo/menghua-tempo) | **综合主入口** · `V3.5.0`（「萤律」APK `V2.5.3`） | **本模块继承仓（推荐首选）**：欧加系 5-KMI 充电管理与系统调校模块（一加 Ace 5 Pro 旗舰深度定制），原「梦华工具箱」；已完整包含全局/按应用触控采样率自动切换（全系欧加通用）与 `24811` 防断触 XML（`PKR110`），并提供恒压控充、免 DTBO 55W PPS、真健康透视、高刷恢复、解容、音量与专属内置 `lz4kds` |
+| [**`ace5pro-dtbo-tweaker`（萤律 DTBO）**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工坊** · `v2.0.0` | **本工具继承仓（推荐升级）**：一加 Ace 5 Pro 硬件级修改 DTBO：解锁 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与双模式刷新率超频（标准 `≤144Hz` 免守护 / 超限 `218Hz`）；免禁 AVB、支持 OTA 直提。**刷后严禁回锁 BL** |
+| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0` | 一加 Ace 5 Pro 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15–17 双变体 CRC 自动选包）；与梦华萤律内置方案二选一（`rc=7` 自动让渡） |
+| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko) | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用梦华萤律内置方案） |
+| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，全部功能已并入主力模块 **梦华萤律** `menghua-tempo` |
+| [**`ace5pro-dtbo-charging-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker)（本仓） | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由新版 **萤律 DTBO** `ace5pro-dtbo-tweaker` 全面接替 |
 
 ---
 
