@@ -9,12 +9,8 @@
 <p>
   <img src="https://img.shields.io/badge/Status-Archived%20%C2%B7%20%E5%B7%B2%E5%BD%92%E6%A1%A3%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Archived" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
-  <a href="https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker">
-    <img src="https://img.shields.io/badge/%E5%B7%B2%E7%94%B1%E6%96%B0%E4%BB%93%E6%8E%A5%E6%9B%BF-%E8%90%A4%E5%BE%8B%20DTBO%20v2.0.0-0ea8a6?style=flat-square&logo=github&logoColor=white" alt="萤律 DTBO v2.0.0" />
-  </a>
-  <a href="https://qm.qq.com/q/8QIkbbEARG">
-    <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
-  </a>
+  <a href="https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker"><img src="https://img.shields.io/badge/%E5%B7%B2%E7%94%B1%E6%96%B0%E4%BB%93%E6%8E%A5%E6%9B%BF-%E8%90%A4%E5%BE%8B%20DTBO%20v2.0.0-0ea8a6?style=flat-square&logo=github&logoColor=white" alt="萤律 DTBO v2.0.0" /></a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" /></a>
 </p>
 
 </div>
