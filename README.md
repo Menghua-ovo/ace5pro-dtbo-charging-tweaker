@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Status-Archived%20(EOL)-6e7681?style=flat-square" alt="Archived" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
   <a href="https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker"><img src="https://img.shields.io/badge/Superseded%20By-Tempo%20DTBO-0ea8a6?style=flat-square&logo=github&logoColor=white" alt="Tempo DTBO" /></a>
-  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%20Group-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ Group: Project MHT (1139289736)" /></a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%20Community-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ Community: Project MHT (1139289736)" /></a>
 </p>
 
 </div>
@@ -52,5 +52,5 @@ Early offline on-device DTBO charging tweaker for OnePlus Ace 5 Pro (`PKR110`): 
 ## Credits, Support & Disclaimer
 
 - **Credits**: Coolapk [@方丶黎](https://www.coolapk.com/u/方丶黎) (original Ace 5 Pro DTBO tool), [@Zeroedx](https://github.com/zeroedx) ([Payload-Dumper-Compose](https://github.com/zeroedx/Payload-Dumper-Compose)), AOSP (`update_engine` / `avbtool`), XZ for Java (Public Domain), Apache Commons Compress/IO (Apache-2.0).
-- **Maintainer & Community**: GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / Coolapk [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594) · QQ Group [**Project MHT**](https://qm.qq.com/q/8QIkbbEARG) (`1139289736`). Please file issues at [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker).
+- **Maintainer & Community**: GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / Coolapk [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594) · QQ Group [**Project MHT · Menghua Modding Community**](https://qm.qq.com/q/8QIkbbEARG) (`1139289736`, multi-project open-source & Android modding group). Please file issues at [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker).
 - **Disclaimer**: Flashing DTBO carries brick risk; **never relock Bootloader with a modified DTBO**. Provided free **"AS-IS"** under [GNU GPL-2.0](./LICENSE) without warranty.
